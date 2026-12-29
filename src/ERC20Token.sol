@@ -16,7 +16,7 @@ contract ERC20Token is ERC20Pausable, Ownable {
 		string memory _name
 	) 
 	ERC20(_name, _name) 
-	Ownable(msg.sender)
+	Ownable()
 	{
 		_mint(msg.sender , _initialSupply);
 	}

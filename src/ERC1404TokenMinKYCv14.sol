@@ -67,7 +67,7 @@ contract ERC1404TokenMinKYCv14 is ERC20, Ownable, IERC1404 {
 		uint64  _tradingHoldingPeriod
 	) 
 	ERC20(_name, _symbol)  
-	Ownable(msg.sender)
+	Ownable()
 	{
 
 			address tmpSenderAddress = msg.sender;

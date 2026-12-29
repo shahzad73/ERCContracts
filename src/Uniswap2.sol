@@ -5,8 +5,7 @@ pragma solidity ^0.8.24;
 import {ISignatureTransfer} from "permit2/src/interfaces/ISignatureTransfer.sol";
 import {IERC20} from "openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol";
-import {ReentrancyGuard} from "openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol";
-
+import { ReentrancyGuard } from "openzeppelin-contracts/contracts/security/ReentrancyGuard.sol";
 
 /// @notice Atomic peer-to-peer token swap using Permit2 SignatureTransfer.
 /// @dev Intended for allowlisted, conventional, non-rebasing ERC-20 tokens.

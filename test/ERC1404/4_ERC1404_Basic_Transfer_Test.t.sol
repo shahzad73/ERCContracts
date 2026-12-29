@@ -40,13 +40,8 @@ contract ERC1404_Basic_Transfer_Test is ERC1404_Base_Setup {
         uint256 balance = token.balanceOf(senderAddress); // Their actual balance        
 
         vm.expectRevert(
-            abi.encodeWithSelector(
-                IERC20Errors.ERC20InsufficientBalance.selector,
-                senderAddress, // The address attempting the transfer (e.g., 0x1a89...)
-                balance,       // The actual balance they have (e.g., 100)
-                _transferMoreThanAvailable         // The amount they tried to transfer (e.g., 101)
-            )
-        );        
+            bytes("ERC20: transfer amount exceeds balance")
+        );       
         token.transfer(addr1, _transferMoreThanAvailable);
     }
 
@@ -57,13 +52,8 @@ contract ERC1404_Basic_Transfer_Test is ERC1404_Base_Setup {
         //vm.expectRevert("ERC20: transfer amount exceeds balance");
 
         vm.expectRevert(
-            abi.encodeWithSelector(
-                IERC20Errors.ERC20InsufficientBalance.selector,
-                addr1,         // The address attempting the transfer (e.g., 0x1a89...)
-                _transferAmount,       // The actual balance they have (e.g., 100)
-                _transferAmount + 1         // The amount they tried to transfer (e.g., 101)
-            )
-        );        
+            bytes("ERC20: transfer amount exceeds balance")
+        );       
         token.transfer(addr2, _transferAmount + 1);
     }
 
@@ -80,13 +70,8 @@ contract ERC1404_Basic_Transfer_Test is ERC1404_Base_Setup {
         uint256 balance = token.balanceOf(senderAddress); // Their actual balance        
 
         vm.expectRevert(
-            abi.encodeWithSelector(
-                IERC20Errors.ERC20InsufficientBalance.selector,
-                senderAddress, // The address attempting the transfer (e.g., 0x1a89...)
-                balance,       // The actual balance they have (e.g., 100)
-                _transferNegativeAmount         // The amount they tried to transfer (e.g., 101)
-            )
-        );        
+            bytes("ERC20: transfer amount exceeds balance")
+        );       
         token.transfer(addr1, uint(_transferNegativeAmount));
     }
 
